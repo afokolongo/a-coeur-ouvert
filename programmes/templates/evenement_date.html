@@ -1,0 +1,1 @@
+<time datetime="{{ fiche.date|date:'Y-m-d' }}{% if fiche.heure %}T{{ fiche.heure|time:'H:i' }}+01:00{% endif %}">{{ fiche.date|date:"j F Y" }}{% if fiche.heure %} à {{ fiche.heure|time:"H:i" }} (Kinshasa){% endif %}</time>

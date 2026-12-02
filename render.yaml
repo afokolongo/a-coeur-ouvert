@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: a-coeur-ouvert
+    runtime: python
+    region: frankfurt
+    plan: free
+    buildCommand: python -m pip install -r requirements-production.txt && python manage.py collectstatic --noinput
+    startCommand: python manage.py migrate --noinput && python manage.py aco_initialiser_admin && gunicorn config.wsgi:application --workers 2 --bind 0.0.0.0:$PORT
+    healthCheckPath: /sante/
+    autoDeployTrigger: off
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.11"
+      - key: ACO_ENV
+        value: production
+      - key: ACO_IMPORT_PUBLIC_CONTENT
+        value: "1"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: DJANGO_SUPERUSER_USERNAME
+        sync: false
+      - key: DJANGO_SUPERUSER_PASSWORD
+        sync: false

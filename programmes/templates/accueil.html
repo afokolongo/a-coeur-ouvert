@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block contenu %}
+<section class="intro accueil-hero">
+    <div>
+        <p class="repere">Santé mentale · Kinshasa, RDC</p>
+        <h1>Parler.<br>Comprendre.<br><em>Guérir.</em></h1>
+        <p>Un espace de sensibilisation, d’écoute et de partage autour de la santé mentale, du bien-être psychosocial et du développement personnel.</p>
+        <a class="bouton" href="#programmes">Découvrir les programmes <span aria-hidden="true">↓</span></a>
+    </div>
+    <img class="accueil-logo-officiel"
+         src="{% static 'identite/aco-officiel-420.webp' %}"
+         srcset="{% static 'identite/aco-officiel-420.webp' %} 420w, {% static 'identite/aco-officiel-840.webp' %} 840w"
+         sizes="(max-width: 688px) min(90vw, 420px), (max-width: 1245px) 36vw, 448px"
+         width="420" height="420" fetchpriority="high"
+         alt="Logo officiel d’À Cœur Ouvert">
+</section>
+<section id="a-propos" class="a-propos-section section-accueil section-illustree" aria-labelledby="titre-a-propos" tabindex="-1">
+    <div>
+    <h2 id="titre-a-propos">À propos</h2>
+    {% if page_a_propos %}
+        {{ page_a_propos.presentation|linebreaks }}
+        <h3>Notre mission</h3>
+        {{ page_a_propos.mission|linebreaks }}
+        <p><a href="{% url 'a_propos' %}">Découvrir l’initiative et son équipe <span aria-hidden="true">↗</span></a></p>
+    {% else %}
+        <p>À Cœur Ouvert est une initiative communautaire indépendante basée à Kinshasa.</p>
+    {% endif %}
+    </div>
+    <div class="cadre-photo" data-apparition>
+        <img src="{% static 'images/jardin-kinshasa-640.webp' %}"
+             srcset="{% static 'images/jardin-kinshasa-640.webp' %} 640w, {% static 'images/jardin-kinshasa-1120.webp' %} 1120w"
+             sizes="(max-width: 688px) 90vw, 500px" width="640" height="400" loading="lazy" decoding="async"
+             alt="Le jardin botanique de Kinshasa">
+    </div>
+</section>
+{% include "initiatrice.html" with profil=page_a_propos only %}
+<section id="programmes" class="a-propos-section section-accueil section-illustree section-illustree-inversee" aria-labelledby="titre-programmes" tabindex="-1">
+    <div>
+    <h2 id="titre-programmes">Nos programmes</h2>
+    <ul class="liste-programmes">
+        {% for p in programmes %}
+        <li><a class="ligne" href="{% url 'programme' p.slug %}">{{ p.publication.titre }} <span aria-hidden="true">↗</span></a></li>
+        {% empty %}
+        <li>Aucun programme publié pour le moment.</li>
+        {% endfor %}
+    </ul>
+    </div>
+    <div class="cadre-photo" data-apparition>
+        <img src="{% static 'images/passerelle-kinshasa-640.webp' %}"
+             srcset="{% static 'images/passerelle-kinshasa-640.webp' %} 640w, {% static 'images/passerelle-kinshasa-1120.webp' %} 1120w"
+             sizes="(max-width: 688px) 90vw, 500px" width="640" height="400" loading="lazy" decoding="async"
+             alt="Une passerelle piétonne au-dessus d’une avenue de Kinshasa">
+    </div>
+</section>
+{% include "communaute.html" %}
+<section id="agenda" class="a-propos-section section-accueil" aria-labelledby="titre-agenda" tabindex="-1">
+    <h2 id="titre-agenda">Agenda</h2>
+    {% for fiche in evenements %}
+        {% include "evenement_resume.html" %}
+    {% empty %}
+        <p>Aucun événement à venir pour le moment.</p>
+    {% endfor %}
+    <p><a href="{% url 'agenda' %}">Voir l’agenda complet <span aria-hidden="true">↗</span></a></p>
+</section>
+<section id="actualites-et-ressources" class="a-propos-section section-accueil" aria-labelledby="titre-publications" tabindex="-1">
+    <h2 id="titre-publications">Actualités et ressources</h2>
+    {% for article in publications %}
+        {% include "article_resume.html" %}
+    {% empty %}
+        <p>Aucune publication pour le moment.</p>
+    {% endfor %}
+    <p><a href="{% url 'articles' %}">Voir toutes les publications <span aria-hidden="true">↗</span></a></p>
+</section>
+{% include "engagement.html" %}
+{% include "contact.html" %}
+{% endblock %}
+
+{% block credits %}
+<p class="credits-photo">Jardin botanique par <a href="https://commons.wikimedia.org/wiki/File:BOT_039.jpg">Leon Bilili</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, recadrée. Passerelle par <a href="https://commons.wikimedia.org/wiki/File:Passerelle_pi%C3%A9tonne_%C3%A0_Kinshasa.jpg">Fiston Bamela</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>.</p>
+{% endblock %}

@@ -1,0 +1,207 @@
+[
+  {
+    "model": "programmes.pageapropos",
+    "pk": 1,
+    "fields": {
+      "presentation": "À Cœur Ouvert (ACO) est une initiative communautaire indépendante basée à Kinshasa. Elle ouvre des espaces de sensibilisation, d’écoute et de partage pour libérer la parole autour des difficultés psychologiques et lutter contre les préjugés.",
+      "mission": "Promouvoir la santé mentale, le bien-être psychosocial et le développement personnel par la sensibilisation, l’éducation, l’écoute communautaire, le partage d’expériences et l’orientation vers des professionnels qualifiés.",
+      "vision": "Contribuer à une société où la santé mentale fait partie du bien-être de chacun, où l’on peut parler librement, être écouté sans jugement et trouver une orientation adaptée.",
+      "valeurs": "Bienveillance, respect, écoute, solidarité, confidentialité, engagement et inclusion.",
+      "sante_mentale": "Mieux comprendre les difficultés psychologiques, parler du stress et des émotions, lutter contre les tabous et encourager la recherche d’aide.",
+      "bien_etre": "Encourager des relations fondées sur le respect et la solidarité, notamment à travers la communication, l’écoute et le soutien communautaire.",
+      "developpement": "Aider chacun à mieux se connaître, à renforcer son estime de soi et à développer ses compétences et son autonomie.",
+      "organisation": "L’initiatrice porte la vision d’ACO. La coordination générale assure le suivi des activités et le lien entre les cinq départements : programmes et sensibilisation, communication et mobilisation, administration et partenariats, finance et trésorerie, projets et événementiel. L’écoute et l’orientation sont des fonctions communes à l’initiative.",
+      "nom_initiatrice": "Diana Muntu",
+      "biographie": "Diana Muntu a créé À Cœur Ouvert pour contribuer à libérer la parole sur les souffrances psychologiques et promouvoir une culture de l’écoute et de la bienveillance. Elle souhaite développer cette initiative en République démocratique du Congo, puis progressivement dans d’autres pays africains.",
+      "cadre": "ACO fait de la sensibilisation, de l’écoute communautaire et de l’orientation. L’initiative ne pose pas de diagnostic, ne propose pas de psychothérapie et ne remplace pas une consultation auprès d’un professionnel de santé."
+    }
+  },
+  {
+    "model": "programmes.programme",
+    "pk": 1,
+    "fields": {
+      "slug": "club-aco",
+      "publication": {
+        "titre": "Club ACO",
+        "description": "Club ACO est un espace de rencontre et d’échange destiné aux membres de notre communauté. Il favorise les discussions thématiques, le partage d’expériences et les rencontres avec des intervenants qualifiés.",
+        "activites": [
+          "Rencontres en présentiel",
+          "Discussions thématiques",
+          "Partages d’expériences",
+          "Ateliers de développement personnel",
+          "Interventions de spécialistes",
+          "Activités éducatives et conviviales",
+          "Rencontres communautaires"
+        ],
+        "photo": "",
+        "alt": ""
+      },
+      "publie_le": "2026-12-02T15:14:29.889Z",
+      "titre": "Club ACO",
+      "description": "Club ACO est un espace de rencontre et d’échange destiné aux membres de notre communauté. Il favorise les discussions thématiques, le partage d’expériences et les rencontres avec des intervenants qualifiés.",
+      "activites": "Rencontres en présentiel\nDiscussions thématiques\nPartages d’expériences\nAteliers de développement personnel\nInterventions de spécialistes\nActivités éducatives et conviviales\nRencontres communautaires",
+      "photo": "",
+      "texte_alternatif": ""
+    }
+  },
+  {
+    "model": "programmes.programme",
+    "pk": 2,
+    "fields": {
+      "slug": "aco-dans-la-rue",
+      "publication": {
+        "titre": "ACO dans la rue",
+        "description": "ACO va à la rencontre de la population dans les espaces publics pour ouvrir la discussion sur la santé mentale et le bien-être psychosocial. Le programme donne la parole aux citoyens et invite des professionnels à partager leurs connaissances.",
+        "activites": [
+          "Micro-trottoirs et questions-réponses avec la population",
+          "Interviews et témoignages volontaires",
+          "Capsules et campagnes de sensibilisation dans les espaces publics",
+          "Interventions de professionnels"
+        ],
+        "photo": "",
+        "alt": ""
+      },
+      "publie_le": "2026-12-02T15:23:24.763Z",
+      "titre": "ACO dans la rue",
+      "description": "ACO va à la rencontre de la population dans les espaces publics pour ouvrir la discussion sur la santé mentale et le bien-être psychosocial. Le programme donne la parole aux citoyens et invite des professionnels à partager leurs connaissances.",
+      "activites": "Micro-trottoirs et questions-réponses avec la population\nInterviews et témoignages volontaires\nCapsules et campagnes de sensibilisation dans les espaces publics\nInterventions de professionnels",
+      "photo": "",
+      "texte_alternatif": ""
+    }
+  },
+  {
+    "model": "programmes.programme",
+    "pk": 3,
+    "fields": {
+      "slug": "aco-medias",
+      "publication": {
+        "titre": "ACO Médias",
+        "description": "ACO Médias produit et diffuse des contenus éducatifs sur la santé mentale, le bien-être psychosocial et le développement personnel. Les formats audio, vidéo et en direct permettent de partager des expériences et de toucher un public plus large.",
+        "activites": [
+          "Podcasts, émissions et capsules vidéo",
+          "Interviews et témoignages",
+          "Débats, directs et conférences en ligne",
+          "Campagnes de sensibilisation et séries éducatives"
+        ],
+        "photo": "",
+        "alt": ""
+      },
+      "publie_le": "2026-12-02T15:23:24.773Z",
+      "titre": "ACO Médias",
+      "description": "ACO Médias produit et diffuse des contenus éducatifs sur la santé mentale, le bien-être psychosocial et le développement personnel. Les formats audio, vidéo et en direct permettent de partager des expériences et de toucher un public plus large.",
+      "activites": "Podcasts, émissions et capsules vidéo\nInterviews et témoignages\nDébats, directs et conférences en ligne\nCampagnes de sensibilisation et séries éducatives",
+      "photo": "",
+      "texte_alternatif": ""
+    }
+  },
+  {
+    "model": "programmes.programme",
+    "pk": 4,
+    "fields": {
+      "slug": "conference-annuelle-aco",
+      "publication": {
+        "titre": "Conférence annuelle ACO",
+        "description": "La conférence annuelle réunit le public, des professionnels et des acteurs de la société autour de la santé mentale et du bien-être psychosocial. Elle crée un espace de dialogue, de partage de connaissances et de mobilisation.\n\nProchaine édition annoncée : 24 avril 2027.\nThème : « Briser le silence, comprendre pour mieux accompagner ».",
+        "activites": [
+          "Conférences et interventions de professionnels",
+          "Panels, témoignages et échanges avec le public",
+          "Sensibilisation et mobilisation communautaire",
+          "Présentation de ressources et de pistes d’orientation"
+        ],
+        "photo": "",
+        "alt": ""
+      },
+      "publie_le": "2026-12-02T15:23:24.775Z",
+      "titre": "Conférence annuelle ACO",
+      "description": "La conférence annuelle réunit le public, des professionnels et des acteurs de la société autour de la santé mentale et du bien-être psychosocial. Elle crée un espace de dialogue, de partage de connaissances et de mobilisation.\n\nProchaine édition annoncée : 24 avril 2027.\nThème : « Briser le silence, comprendre pour mieux accompagner ».",
+      "activites": "Conférences et interventions de professionnels\nPanels, témoignages et échanges avec le public\nSensibilisation et mobilisation communautaire\nPrésentation de ressources et de pistes d’orientation",
+      "photo": "",
+      "texte_alternatif": ""
+    }
+  },
+  {
+    "model": "programmes.programme",
+    "pk": 5,
+    "fields": {
+      "slug": "aco-communaute",
+      "publication": {
+        "titre": "ACO Communauté",
+        "description": "ACO Communauté propose des séances de sensibilisation dans le groupe WhatsApp d’À Cœur Ouvert. Les membres peuvent s’informer, poser leurs questions et partager leurs expériences dans un cadre respectueux.\n\nLes séances ont lieu les mardis, jeudis et dimanches à 20 h 30, heure de Kinshasa.",
+        "activites": [
+          "Séances thématiques et partage de contenus éducatifs",
+          "Questions-réponses et échanges entre les membres",
+          "Partages d’expériences volontaires",
+          "Ressources et interventions ponctuelles de professionnels"
+        ],
+        "photo": "",
+        "alt": ""
+      },
+      "publie_le": "2026-12-02T15:23:24.776Z",
+      "titre": "ACO Communauté",
+      "description": "ACO Communauté propose des séances de sensibilisation dans le groupe WhatsApp d’À Cœur Ouvert. Les membres peuvent s’informer, poser leurs questions et partager leurs expériences dans un cadre respectueux.\n\nLes séances ont lieu les mardis, jeudis et dimanches à 20 h 30, heure de Kinshasa.",
+      "activites": "Séances thématiques et partage de contenus éducatifs\nQuestions-réponses et échanges entre les membres\nPartages d’expériences volontaires\nRessources et interventions ponctuelles de professionnels",
+      "photo": "",
+      "texte_alternatif": ""
+    }
+  },
+  {
+    "model": "programmes.article",
+    "pk": 1,
+    "fields": {
+      "slug": "nos-cinq-programmes",
+      "publication": {
+        "titre": "Découvrir les cinq programmes d’ACO",
+        "type": "actualite",
+        "resume": "De la sensibilisation dans les espaces publics aux échanges sur WhatsApp, découvre les formats proposés par À Cœur Ouvert.",
+        "texte": "ACO dans la rue va à la rencontre de la population. ACO Médias partage des contenus éducatifs en ligne, et Club ACO organise des discussions et des ateliers.\n\nLa Conférence annuelle réunit le public et des intervenants autour de la santé mentale et du bien-être psychosocial. ACO Communauté prolonge les échanges dans le groupe WhatsApp.",
+        "type_libelle": "Actualité"
+      },
+      "publie_le": "2026-12-02T15:33:18.496Z",
+      "titre": "Découvrir les cinq programmes d’ACO",
+      "type": "actualite",
+      "resume": "De la sensibilisation dans les espaces publics aux échanges sur WhatsApp, découvre les formats proposés par À Cœur Ouvert.",
+      "texte": "ACO dans la rue va à la rencontre de la population. ACO Médias partage des contenus éducatifs en ligne, et Club ACO organise des discussions et des ateliers.\n\nLa Conférence annuelle réunit le public et des intervenants autour de la santé mentale et du bien-être psychosocial. ACO Communauté prolonge les échanges dans le groupe WhatsApp."
+    }
+  },
+  {
+    "model": "programmes.article",
+    "pk": 2,
+    "fields": {
+      "slug": "ecoute-et-orientation",
+      "publication": {
+        "titre": "L’écoute et l’orientation chez ACO",
+        "type": "ressource",
+        "resume": "Comprendre ce que propose À Cœur Ouvert et dans quel cadre.",
+        "texte": "L’écoute communautaire permet de parler de son expérience et d’être entendu avec respect. Les activités d’ACO donnent aussi accès à des informations et à des échanges sur la santé mentale et le bien-être psychosocial.\n\nACO peut orienter une personne vers un professionnel qualifié. L’initiative ne pose pas de diagnostic, ne propose pas de psychothérapie et ne remplace pas une consultation auprès d’un professionnel de santé.",
+        "type_libelle": "Ressource"
+      },
+      "publie_le": "2026-12-02T15:33:18.500Z",
+      "titre": "L’écoute et l’orientation chez ACO",
+      "type": "ressource",
+      "resume": "Comprendre ce que propose À Cœur Ouvert et dans quel cadre.",
+      "texte": "L’écoute communautaire permet de parler de son expérience et d’être entendu avec respect. Les activités d’ACO donnent aussi accès à des informations et à des échanges sur la santé mentale et le bien-être psychosocial.\n\nACO peut orienter une personne vers un professionnel qualifié. L’initiative ne pose pas de diagnostic, ne propose pas de psychothérapie et ne remplace pas une consultation auprès d’un professionnel de santé."
+    }
+  },
+  {
+    "model": "programmes.evenement",
+    "pk": 1,
+    "fields": {
+      "slug": "conference-annuelle-aco-2027",
+      "publication": {
+        "titre": "Conférence annuelle ACO",
+        "date": "2027-04-24",
+        "heure": "",
+        "lieu": "",
+        "description": "Thème : « Briser le silence, comprendre pour mieux accompagner ».\n\nLa conférence annuelle d’À Cœur Ouvert réunit le public et des professionnels pour échanger sur la santé mentale et le bien-être psychosocial. Au programme : interventions de professionnels, panels, témoignages et échanges avec le public.",
+        "inscriptions_ouvertes": true
+      },
+      "publie_le": "2026-12-02T15:36:00.882Z",
+      "titre": "Conférence annuelle ACO",
+      "description": "Thème : « Briser le silence, comprendre pour mieux accompagner ».\n\nLa conférence annuelle d’À Cœur Ouvert réunit le public et des professionnels pour échanger sur la santé mentale et le bien-être psychosocial. Au programme : interventions de professionnels, panels, témoignages et échanges avec le public.",
+      "date": "2027-04-24",
+      "lieu": "",
+      "heure": null,
+      "inscriptions_ouvertes": true
+    }
+  }
+]

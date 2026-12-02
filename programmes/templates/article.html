@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block titre %}{{ contenu.titre }} · À Cœur Ouvert{% endblock %}
+{% block description %}{{ contenu.resume }}{% endblock %}
+
+{% block contenu %}
+{% if brouillon %}
+<aside>Aperçu privé du brouillon · <a href="{% url 'admin:programmes_article_change' brouillon.pk %}">Revenir à l’édition</a></aside>
+{% endif %}
+<article>
+    <header class="intro article-entete">
+        <a href="{% url 'articles' %}">Actualités et ressources</a>
+        <p class="article-type">{{ contenu.type_libelle }}</p>
+        <h1>{{ contenu.titre }}</h1>
+        <p>{{ contenu.resume }}</p>
+    </header>
+    <div class="article-texte">{{ contenu.texte|linebreaks }}</div>
+</article>
+{% endblock %}

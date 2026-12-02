@@ -1,0 +1,5 @@
+{% extends "admin/change_form.html" %}
+{% block submit_buttons_bottom %}
+{{ block.super }}
+{% if has_change_permission or has_add_permission %}<div class="submit-row"><input type="submit" name="_publier" value="Enregistrer et publier sur le site"></div>{% endif %}
+{% endblock %}

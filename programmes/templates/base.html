@@ -1,0 +1,49 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block titre %}À Cœur Ouvert{% endblock %}</title>
+    <meta name="description" content="{% block description %}À Cœur Ouvert, initiative communautaire à Kinshasa pour la santé mentale, le bien-être psychosocial et le développement personnel.{% endblock %}">
+    <link rel="icon" type="image/svg+xml" href="{% static 'identite/aco-symbole.svg' %}">
+    <link rel="stylesheet" href="{% static 'aco.css' %}">
+    <script src="{% static 'aco.js' %}" defer></script>
+</head>
+<body>
+    <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+    <header class="barre-site">
+    <div class="entete-site">
+        <a class="brand" href="{% url 'accueil' %}">
+            <img src="{% static 'identite/aco-symbole.svg' %}" width="32" height="32" alt="">
+            <span>À Cœur Ouvert</span>
+        </a>
+        <button class="menu-bascule" type="button" aria-controls="navigation-principale" aria-expanded="false" hidden>
+            Menu <span class="menu-chevron" aria-hidden="true"></span>
+        </button>
+        <nav id="navigation-principale" aria-label="Navigation principale">
+            <a href="{% url 'accueil' %}#a-propos"{% if request.resolver_match.url_name == "a_propos" %} aria-current="true"{% endif %}>À propos</a>
+            <a href="{% url 'accueil' %}#initiatrice">L’initiatrice</a>
+            <a href="{% url 'accueil' %}#programmes"{% if request.resolver_match.url_name == "programme" %} aria-current="true"{% endif %}>Programmes</a>
+            <a href="{% url 'accueil' %}#communaute">Communauté</a>
+            <a href="{% url 'accueil' %}#agenda"{% if request.resolver_match.url_name == "agenda" or request.resolver_match.url_name == "evenement" %} aria-current="true"{% endif %}>Agenda</a>
+            <a href="{% url 'accueil' %}#actualites-et-ressources"{% if request.resolver_match.url_name == "articles" or request.resolver_match.url_name == "article" %} aria-current="true"{% endif %}>Actualités et ressources</a>
+            <a href="{% url 'accueil' %}#s-engager">S’engager</a>
+            <a href="{% url 'accueil' %}#contact">Contact</a>
+        </nav>
+    </div>
+    </header>
+    <main id="contenu">{% block contenu %}{% endblock %}</main>
+    <footer class="pied-site">
+        <div>
+            <a class="logo-pied" href="{% url 'accueil' %}">
+                <img src="{% static 'identite/aco-logo.svg' %}" width="760" height="230"
+                     loading="lazy" decoding="async" alt="À Cœur Ouvert — Parler. Comprendre. Guérir.">
+            </a>
+            <p>Initiative communautaire indépendante · Kinshasa, RDC</p>
+        </div>
+        <a href="mailto:acoeurouvert2404@gmail.com">Écrire à ACO</a>
+        {% block credits %}{% endblock %}
+    </footer>
+</body>
+</html>

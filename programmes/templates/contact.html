@@ -1,0 +1,25 @@
+<section id="contact" class="a-propos-section section-accueil contact" aria-labelledby="titre-contact" tabindex="-1">
+    <div>
+        <h2 id="titre-contact">Contact</h2>
+        <p>Une question sur nos programmes ou une proposition pour ACO ? Écris à l’équipe à Kinshasa.</p>
+        <ul class="coordonnees">
+            <li><a href="mailto:acoeurouvert2404@gmail.com">acoeurouvert2404@gmail.com</a></li>
+            <li><a href="https://wa.me/243853753331">WhatsApp · +243 853 753 331</a></li>
+            <li><a href="https://www.instagram.com/acoeur_ouvert2004/">Instagram · @acoeur_ouvert2004</a></li>
+        </ul>
+    </div>
+    <div class="inscription panneau-contact">
+        <h3 id="titre-formulaire-contact">Écrire à ACO</h3>
+        {% if contact_envoye %}
+            <p role="status">Merci, ton message a bien été enregistré.</p>
+        {% else %}
+            <p id="aide-contact">Tous les champs sont obligatoires. L’équipe utilisera tes coordonnées pour répondre à ton message.</p>
+            <form method="post" action="{% url 'accueil' %}#contact" aria-labelledby="titre-formulaire-contact" aria-describedby="aide-contact">
+                {% csrf_token %}
+                <input type="hidden" name="formulaire" value="contact">
+                {% include "champs_formulaire.html" with formulaire=contact only %}
+                <button class="bouton" type="submit">Envoyer le message</button>
+            </form>
+        {% endif %}
+    </div>
+</section>

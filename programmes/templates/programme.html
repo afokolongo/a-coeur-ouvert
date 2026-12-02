@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block titre %}{{ fiche.titre }} · À Cœur Ouvert{% endblock %}
+{% block description %}{{ fiche.description|truncatechars:155 }}{% endblock %}
+
+{% block contenu %}
+{% if brouillon %}
+<aside>Aperçu privé du brouillon · <a href="{% url 'admin:programmes_programme_change' brouillon.pk %}">Revenir à l’édition</a></aside>
+{% endif %}
+<section class="intro">
+    <a href="{% url 'accueil' %}#programmes">Nos programmes</a>
+    <h1>{{ fiche.titre }}</h1>
+    <p>{{ fiche.description|linebreaksbr }}</p>
+</section>
+{% if fiche.photo %}<img src="{{ fiche.photo }}" alt="{{ fiche.alt }}">{% endif %}
+<section>
+    <h2>Les activités</h2>
+    <ul>
+        {% for activite in fiche.activites %}
+            {% if activite %}<li>{{ activite }}</li>{% endif %}
+        {% endfor %}
+    </ul>
+    <a class="bouton" href="https://wa.me/243853753331">Contacter ACO sur WhatsApp ↗</a>
+</section>
+{% endblock %}

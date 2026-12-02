@@ -1,0 +1,13 @@
+{% if formulaire.errors %}
+<div class="erreurs-formulaire" role="alert">
+    <p>Vérifie les informations ci-dessous.</p>
+    {{ formulaire.non_field_errors }}
+</div>
+{% endif %}
+{% for champ in formulaire %}
+<div class="champ">
+    {{ champ.label_tag }}
+    {{ champ }}
+    {{ champ.errors }}
+</div>
+{% endfor %}

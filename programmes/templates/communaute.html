@@ -1,0 +1,14 @@
+<section id="communaute" class="a-propos-section section-accueil communaute" aria-labelledby="titre-communaute" tabindex="-1">
+    <div>
+        <h2 id="titre-communaute">Communauté</h2>
+        <p>Sur WhatsApp, ACO organise des échanges sur la santé mentale, le bien-être psychosocial et le développement personnel. Les séances sont ouvertes à toute personne qui souhaite apprendre, poser des questions ou partager son expérience.</p>
+        {% with message="Bonjour À Cœur Ouvert, j’aimerais rejoindre la communauté WhatsApp." %}
+        <a class="bouton" href="https://wa.me/243853753331?text={{ message|urlencode }}">Demander à rejoindre le groupe <span aria-hidden="true">↗</span></a>
+        {% endwith %}
+    </div>
+    <div class="horaire-communaute">
+        <h3>Les séances WhatsApp</h3>
+        <p>Mardi, jeudi et dimanche</p>
+        <p><time datetime="20:30">20 h 30</time> · Heure de Kinshasa</p>
+    </div>
+</section>

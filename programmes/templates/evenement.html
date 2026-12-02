@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block titre %}{{ fiche.titre }} · À Cœur Ouvert{% endblock %}
+{% block description %}{{ fiche.titre }} le {{ fiche.date|date:"j F Y" }}. {{ fiche.description|truncatechars:100 }}{% endblock %}
+
+{% block contenu %}
+{% if brouillon %}
+<aside>Aperçu privé du brouillon · <a href="{% url 'admin:programmes_evenement_change' brouillon.pk %}">Revenir à l’édition</a></aside>
+{% endif %}
+<article>
+    <header class="intro article-entete">
+        <a href="{% url 'agenda' %}">Agenda</a>
+        <h1>{{ fiche.titre }}</h1>
+        <p>{% include "evenement_date.html" %}</p>
+        {% if fiche.lieu %}<p>{{ fiche.lieu }}</p>{% endif %}
+        {% if formulaire and not formulaire.errors and not confirmation %}
+        <a class="bouton" href="#inscription">S’inscrire à l’événement <span aria-hidden="true">↓</span></a>
+        {% endif %}
+    </header>
+    <div class="article-texte">{{ fiche.description|linebreaks }}</div>
+</article>
+{% if not brouillon %}
+<section class="inscription" id="inscription" aria-labelledby="titre-inscription" tabindex="-1">
+    <h2 id="titre-inscription">Inscription</h2>
+    {% if confirmation %}
+        <p role="status">Merci, ton inscription a bien été enregistrée.</p>
+    {% elif formulaire %}
+        <p>Les deux champs sont obligatoires. Ton nom et ton adresse e-mail servent à gérer ta participation.</p>
+        <form method="post" action="#inscription" aria-labelledby="titre-inscription">
+            {% csrf_token %}
+            {% include "champs_formulaire.html" %}
+            <button class="bouton" type="submit">Confirmer mon inscription</button>
+        </form>
+    {% else %}
+        <p>Les inscriptions en ligne sont fermées pour cet événement.</p>
+    {% endif %}
+</section>
+{% endif %}
+{% endblock %}

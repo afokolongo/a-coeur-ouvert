@@ -1,0 +1,58 @@
+<section id="s-engager" class="a-propos-section section-accueil" aria-labelledby="titre-engagement" tabindex="-1">
+    <h2 id="titre-engagement">S’engager</h2>
+    <div class="engagement-options">
+        <div>
+            <h3>Bénévolat</h3>
+            <p>Donne du temps à ACO pour préparer des contenus, organiser des événements ou participer aux activités de sensibilisation.</p>
+            <a href="#candidature-benevolat">Candidater au bénévolat <span aria-hidden="true">↓</span></a>
+        </div>
+        <div>
+            <h3>Partenariat</h3>
+            <p>Monte un projet avec ACO, par exemple un atelier, une campagne de sensibilisation ou un événement.</p>
+            <a href="#proposition-partenariat">Proposer un partenariat <span aria-hidden="true">↓</span></a>
+        </div>
+        <div>
+            <h3>Parrainage</h3>
+            <p>Accompagne les actions d’ACO et aide l’initiative à se faire connaître.</p>
+            <a href="#proposition-parrainage">Proposer un parrainage <span aria-hidden="true">↓</span></a>
+        </div>
+        <div>
+            <h3>Soutien</h3>
+            <p>Propose du matériel, un espace ou un appui logistique pour les activités.</p>
+            <a href="#proposition-soutien">Proposer un soutien <span aria-hidden="true">↓</span></a>
+        </div>
+    </div>
+
+    <section id="candidature-benevolat" class="inscription" aria-labelledby="titre-candidature" tabindex="-1">
+        <h2 id="titre-candidature">Devenir bénévole</h2>
+        {% if benevolat_envoye %}
+            <p role="status">Merci, ta candidature a bien été reçue.</p>
+        {% else %}
+            <p id="aide-benevolat">Le bénévolat peut se faire à distance ou en présentiel. Tous les champs sont obligatoires. L’équipe utilisera ces informations pour étudier ta candidature et te répondre.</p>
+            <form method="post" action="{% url 'accueil' %}#candidature-benevolat" aria-labelledby="titre-candidature" aria-describedby="aide-benevolat">
+                {% csrf_token %}
+                <input type="hidden" name="formulaire" value="benevolat">
+                {% include "champs_formulaire.html" with formulaire=benevolat only %}
+                <button class="bouton" type="submit">Envoyer ma candidature</button>
+            </form>
+        {% endif %}
+    </section>
+    <div class="formulaires-engagement">
+        {% for proposition in propositions %}
+        <details class="inscription proposition-engagement" id="proposition-{{ proposition.type }}"{% if proposition.formulaire.is_bound or proposition.confirmation %} open{% endif %}>
+            <summary id="titre-{{ proposition.type }}">{{ proposition.titre }}</summary>
+            {% if proposition.confirmation %}
+                <p role="status">Merci, ta proposition a bien été reçue.</p>
+            {% else %}
+                <p id="aide-{{ proposition.type }}">L’équipe d’ACO utilisera ton adresse e-mail pour te répondre.</p>
+                <form method="post" action="{% url 'accueil' %}#proposition-{{ proposition.type }}" aria-labelledby="titre-{{ proposition.type }}" aria-describedby="aide-{{ proposition.type }}">
+                    {% csrf_token %}
+                    <input type="hidden" name="formulaire" value="{{ proposition.type }}">
+                    {% include "champs_formulaire.html" with formulaire=proposition.formulaire only %}
+                    <button class="bouton" type="submit">Envoyer ma proposition</button>
+                </form>
+            {% endif %}
+        </details>
+        {% endfor %}
+    </div>
+</section>

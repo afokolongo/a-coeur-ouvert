@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block titre %}Actualités et ressources · À Cœur Ouvert{% endblock %}
+{% block description %}Retrouvez les nouvelles d’À Cœur Ouvert et ses ressources de sensibilisation à la santé mentale et au bien-être psychosocial.{% endblock %}
+
+{% block contenu %}
+<section class="intro">
+    <h1>Actualités et ressources</h1>
+    <p>Les nouvelles d’À Cœur Ouvert et des contenus pour mieux comprendre les sujets abordés dans nos programmes.</p>
+</section>
+{% for titre, articles in rubriques %}
+<section class="a-propos-section">
+    <h2>{{ titre }}</h2>
+    {% for article in articles %}
+        {% include "article_resume.html" %}
+    {% empty %}
+    <p>Aucune publication pour le moment.</p>
+    {% endfor %}
+</section>
+{% endfor %}
+{% endblock %}

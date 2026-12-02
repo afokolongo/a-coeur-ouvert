@@ -1,0 +1,15 @@
+{% load static %}
+<section id="initiatrice" class="a-propos-section section-accueil section-initiatrice" aria-labelledby="titre-initiatrice" tabindex="-1">
+    <div class="cadre-photo portrait-initiatrice" data-apparition>
+        <img src="{% static 'images/diana-muntu-440.webp' %}"
+             srcset="{% static 'images/diana-muntu-440.webp' %} 440w, {% static 'images/diana-muntu-880.webp' %} 880w"
+             sizes="(max-width: 688px) min(90vw, 440px), 440px"
+             width="440" height="608" loading="lazy" decoding="async"
+             alt="Portrait de {{ profil.nom_initiatrice|default:'Diana Muntu' }}">
+    </div>
+    <div>
+        <p class="role-initiatrice">Initiatrice d’À Cœur Ouvert</p>
+        <h2 id="titre-initiatrice">{{ profil.nom_initiatrice|default:"Diana Muntu" }}</h2>
+        {{ profil.biographie|linebreaks }}
+    </div>
+</section>

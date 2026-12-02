@@ -1,0 +1,4 @@
+<article class="article-resume">
+    <h3><a href="{% url 'evenement' fiche.slug %}">{{ fiche.titre }}</a></h3>
+    <p>{% include "evenement_date.html" %}{% if fiche.lieu %} · {{ fiche.lieu }}{% endif %}</p>
+</article>

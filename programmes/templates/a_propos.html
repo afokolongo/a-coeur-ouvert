@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block titre %}À propos · À Cœur Ouvert{% endblock %}
+{% block description %}{{ page.presentation|truncatechars:155 }}{% endblock %}
+
+{% block contenu %}
+<section class="intro">
+    <h1>À propos</h1>
+    {{ page.presentation|linebreaks }}
+</section>
+<section class="a-propos-section" aria-labelledby="mission">
+    <h2 id="mission">Mission et vision</h2>
+    <h3>Notre mission</h3>
+    {{ page.mission|linebreaks }}
+    <h3>Notre vision</h3>
+    {{ page.vision|linebreaks }}
+    <h3>Nos valeurs</h3>
+    <p>{{ page.valeurs }}</p>
+</section>
+<section class="a-propos-section" aria-labelledby="domaines">
+    <h2 id="domaines">Nos domaines d’intervention</h2>
+    <div class="domaines">
+        <div>
+            <h3>Santé mentale</h3>
+            {{ page.sante_mentale|linebreaks }}
+        </div>
+        <div>
+            <h3>Bien-être psychosocial</h3>
+            {{ page.bien_etre|linebreaks }}
+        </div>
+        <div>
+            <h3>Développement personnel</h3>
+            {{ page.developpement|linebreaks }}
+        </div>
+    </div>
+</section>
+<section class="a-propos-section" aria-labelledby="organisation">
+    <h2 id="organisation">Notre organisation</h2>
+    {{ page.organisation|linebreaks }}
+</section>
+{% include "initiatrice.html" with profil=page only %}
+<section class="a-propos-section" aria-labelledby="cadre">
+    <h2 id="cadre">Notre cadre d’intervention</h2>
+    {{ page.cadre|linebreaks }}
+    <a class="bouton" href="{% url 'accueil' %}#programmes">Découvrir nos programmes</a>
+</section>
+{% endblock %}

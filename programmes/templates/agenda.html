@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block titre %}Agenda · À Cœur Ouvert{% endblock %}
+{% block description %}Consultez les prochaines rencontres et conférences d’À Cœur Ouvert à Kinshasa.{% endblock %}
+
+{% block contenu %}
+<section class="intro">
+    <h1>Agenda</h1>
+    <p>Retrouvez les rencontres et conférences d’À Cœur Ouvert.</p>
+</section>
+<section class="a-propos-section" aria-labelledby="a-venir">
+    <h2 id="a-venir">Événements à venir</h2>
+    {% for fiche in a_venir %}
+        {% include "evenement_resume.html" %}
+    {% empty %}
+        <p>Aucun événement à venir pour le moment.</p>
+    {% endfor %}
+</section>
+{% if passes %}
+<section class="a-propos-section" aria-labelledby="passes">
+    <h2 id="passes">Événements passés</h2>
+    {% for fiche in passes %}
+        {% include "evenement_resume.html" %}
+    {% endfor %}
+</section>
+{% endif %}
+{% endblock %}
